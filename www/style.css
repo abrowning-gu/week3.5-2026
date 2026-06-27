@@ -1,0 +1,85 @@
+/* Reset default browser styles */
+:root{
+    --pg-background:#121314;
+    --btn-background:#0078d4;
+    --success:#adad0c44;
+    --fail:#55000044;
+    --container-width:500px;
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+
+body {
+  font-family: Arial, sans-serif;
+  height: 100vh;
+  display: flex;
+  justify-content: center;   
+  align-items: center;        
+  background-color: var(--pg-background);
+}
+
+/* Login container */
+.login-container {
+  background: #ffffff;
+  padding: 2rem;
+  border-radius: calc(var(--container-width)/30);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  width: var(--container-width);
+
+    & h2 {
+        text-align: center;
+        margin-bottom: 1.5rem;
+    }
+    & label{
+        display:inline-block;
+        padding-bottom:1rem;
+    }
+    & input {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 1rem;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        font-size: 1rem;
+    }
+    & #messages{
+        padding:0.5rem;
+        margin-top:0.5rem;
+        border-radius:0.3rem;
+        background-color:transparent;
+        opacity: 0;
+        transition: opacity 1s ease;
+        &.show{
+            opacity:1;
+        }
+        &.success{
+            background-color:var(--success);
+        }
+        &.fail{
+            background-color:var(--fail);
+        }
+    }
+    
+
+    & button {
+        width: 100%;
+        padding: 10px;
+        background-color: var(--btn-background);
+        color: white;
+        border: none;
+        border-radius: 5px;
+        font-size: 1rem;
+        cursor: pointer;
+
+        &:hover{
+            background-color: color-mix(in srgb, var(--btn-background) 50%, black);
+        }
+    }
+  
+}
+
+
